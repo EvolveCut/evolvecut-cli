@@ -70,9 +70,13 @@ function tools(code, engine, dir) {
   }
   tool('export_project', 'Export a project into a new MP4.', { project: name, output: name },
     a => invoke(engine, 'export', file(a.project), '--to', file(a.output, '.mp4', true)))
-  tool('prepare_publication', 'Prepare a draft only. The user must schedule it in EvolveCut.', {
+  tool('prepare_publication', 'Save Instagram or X drafts for review in EvolveCut. Requires user confirmation there.', {
     video: name, platforms: z.array(z.enum(['instagram', 'x'])).min(1).max(2), caption: z.string().max(2200)
-  }, a => JSON.stringify({ ...a, video: file(a.video, '.mp4'), status: 'draft' }), true)
+  }, async a => {
+    const rows = JSON.parse(await invoke(engine, 'publish', 'draft', '--mp4', file(a.video, '.mp4'),
+      '--platforms', a.platforms.join(','), '--text=' + a.caption))
+    return JSON.stringify(rows.map(({ id, platform, state }) => ({ id, platform, state })))
+  })
   return server
 }
 

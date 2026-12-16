@@ -54,7 +54,18 @@ Set EVOLVECUT_ENGINE in the **server environment** to the absolute path of
 the compatible EvolveCut engine CLI (.mjs). This separate engine is private
 and is not bundled. Restart the client to discover new_project, get_timeline,
 split_clip, trim_clip, move_clip, export_project and prepare_publication.
-Editing modifies projects in place. Publication drafts do not post anything.
+Editing modifies projects in place. With a compatible engine, prepare_publication copies the MP4 into the local
+queue as one draft per platform. Refresh Publish in EvolveCut, review the
+video, account and caption, choose a time and confirm each destination.
+No social token or confirmation capability is exposed by the MCP server.
+
+Run `node cli.mjs publish login instagram` or `node cli.mjs publish login x`
+with your own developer app settings. Instagram needs IG_CLIENT_ID,
+IG_CLIENT_SECRET and IG_REDIRECT_URI. X uses a public client with X_CLIENT_ID
+and X_REDIRECT_URI. Register an HTTPS callback you control, then paste the
+full redirected URL into the waiting terminal. Run `node cli.mjs publish accounts`
+to check identities and `node cli.mjs publish work` to dispatch approved jobs.
+Keep the worker running and the Mac awake. Overdue jobs run on restart.
 
 With the variable set in your terminal, the CLI also forwards commands to the
 engine. Run `node cli.mjs film /path/to/project` or `node cli.mjs publish list`.
