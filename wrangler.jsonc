@@ -4,6 +4,7 @@
   "compatibility_date": "2026-06-01",
   "compatibility_flags": ["nodejs_compat"],
   "workers_dev": true,
+  "routes": [{ "pattern": "mcp.evolvecut.app", "custom_domain": true }],
   "preview_urls": false,
   "build": { "command": "node build-reference.mjs" }
 }

@@ -66,7 +66,7 @@ Social provider credentials stay with the engine.
 Streamable HTTP endpoint for ChatGPT custom apps and Claude remote connectors:
 
 ```text
-https://evolvecut-public-mcp.carolinscomakir68.workers.dev/mcp
+https://mcp.evolvecut.app/mcp
 ```
 
 Choose **no authentication** where supported. This stateless endpoint only exposes
@@ -81,13 +81,13 @@ For the Grok Responses API, include this in the request:
   "tools": [{
     "type": "mcp",
     "server_label": "evolvecut",
-    "server_url": "https://evolvecut-public-mcp.carolinscomakir68.workers.dev/mcp"
+    "server_url": "https://mcp.evolvecut.app/mcp"
   }]
 }
 ```
 
 To host your own public copy, use Wrangler 4 with wrangler.jsonc under your
-own Worker name. The build embeds public sample code and docs only.
+own Worker name. Remove the routes entry or replace it with your own custom domain. The build embeds public sample code and docs only.
 
 ## Self-hosted bearer-protected origin
 
