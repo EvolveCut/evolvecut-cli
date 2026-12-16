@@ -1,0 +1,88 @@
+# EvolveCut CLI and MCP
+
+Use [Code2Film](https://github.com/EvolveCut/code2film) from the terminal or an MCP client. Node 22.18+ and npm are required. The pinned public Code2Film dependency works without EvolveCut. Tested on macOS.
+
+## Install and update
+
+```sh
+git clone https://github.com/EvolveCut/evolvecut-cli.git
+cd evolvecut-cli
+npm ci --ignore-scripts
+mkdir -p "$HOME/VideoWorkspace"
+node cli.mjs code2film model spec
+node cli.mjs code2film check node_modules/code2film/examples/orbit/scene.html
+node cli.mjs code2film render node_modules/code2film/examples/orbit/scene.html -o orbit.mp4
+```
+
+Check/render require Chrome, Chromium or Edge. Rendering also needs ffmpeg. Update with
+`git pull --ff-only && npm ci --ignore-scripts` and restart the MCP client.
+The CLI pins Code2Film by Git commit and npm integrity hash.
+
+## Local MCP
+
+From the checkout, use the command for your client.
+
+```sh
+claude mcp add --scope user evolvecut -- node "$PWD/cli.mjs" mcp "$HOME/VideoWorkspace"
+codex mcp add evolvecut -- node "$PWD/cli.mjs" mcp "$HOME/VideoWorkspace"
+gemini mcp add --scope user evolvecut node "$PWD/cli.mjs" mcp "$HOME/VideoWorkspace"
+```
+
+Claude Desktop and Gemini CLI also accept a server entry in their JSON settings.
+Merge it into your existing mcpServers. Replace the example absolute paths.
+
+```json
+{
+  "mcpServers": {
+    "evolvecut": {
+      "command": "node",
+      "args": ["/path/to/evolvecut-cli/cli.mjs", "mcp", "/path/to/VideoWorkspace"]
+    }
+  }
+}
+```
+
+Ask your agent to call orbit_scene with a title, save the result with create_scene,
+check_scene, then render_scene. Use model_spec and create_model for GLB props.
+Names are simple stems without file extensions. Use only trusted projects and
+review generated code before running it. Scenes execute JavaScript. The workspace
+is a working directory, not an OS sandbox. Keep tool confirmations enabled.
+
+### Optional editor integration
+
+Set EVOLVECUT_ENGINE in the **server environment** to the absolute path of
+the compatible EvolveCut engine CLI (.mjs). This separate engine is private
+and is not bundled. Restart the client to discover new_project, get_timeline,
+split_clip, trim_clip, move_clip, export_project and prepare_publication.
+Editing modifies projects in place. Publication drafts do not post anything.
+
+With the variable set in your terminal, the CLI also forwards commands to the
+engine. Run `node cli.mjs film /path/to/project` or `node cli.mjs publish list`.
+Only use publish send or schedule after confirming the account and media.
+Social provider credentials stay with the engine.
+
+## Remote MCP for ChatGPT, Claude and Grok
+
+```sh
+export MCP_TOKEN="$(openssl rand -hex 32)"
+node cli.mjs http
+```
+
+This starts a stateless Streamable HTTP endpoint on 127.0.0.1:18976/mcp
+(change MCP_PORT if needed). It accepts POST with Authorization: Bearer
+and the random token. Only scene_guide, orbit_scene and model_spec are
+available. No workspace, editor, publishing credentials or shell tools are exposed.
+
+This is a **local origin**, not a hosted service. Put it behind an authenticated
+HTTPS gateway with request limits. Keep the upstream bearer secret at the gateway.
+For ChatGPT custom apps and Claude remote connectors configure OAuth at the gateway,
+register its HTTPS /mcp URL and complete sign-in. For the Grok Responses API use
+a tool with type mcp, server_label evolvecut and server_url set to that HTTPS URL,
+with user authorization. Do not put tokens in URLs, prompts or source control.
+
+- [ChatGPT custom MCP](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt)
+- [Claude connectors](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp)
+- [Gemini CLI](https://geminicli.com/docs/tools/mcp-server/)
+- [Grok remote tools](https://docs.grok.com/developers/tools/remote-mcp)
+
+Apache-2.0. Third-party dependencies and sample data retain their respective terms.
