@@ -61,7 +61,35 @@ engine. Run `node cli.mjs film /path/to/project` or `node cli.mjs publish list`.
 Only use publish send or schedule after confirming the account and media.
 Social provider credentials stay with the engine.
 
-## Remote MCP for ChatGPT, Claude and Grok
+## Hosted public tools
+
+Streamable HTTP endpoint for ChatGPT custom apps and Claude remote connectors:
+
+```text
+https://evolvecut-public-mcp.carolinscomakir68.workers.dev/mcp
+```
+
+Choose **no authentication** where supported. This stateless endpoint only exposes
+scene_guide, model_spec and orbit_scene. Ask for an orbit scene titled "Demo".
+Use public titles only. No account or workspace access is required. A plain
+browser GET on /mcp returns 405 by design. Use an MCP client.
+
+For the Grok Responses API, include this in the request:
+
+```json
+{
+  "tools": [{
+    "type": "mcp",
+    "server_label": "evolvecut",
+    "server_url": "https://evolvecut-public-mcp.carolinscomakir68.workers.dev/mcp"
+  }]
+}
+```
+
+To host your own public copy, use Wrangler 4 with wrangler.jsonc under your
+own Worker name. The build embeds public sample code and docs only.
+
+## Self-hosted bearer-protected origin
 
 ```sh
 export MCP_TOKEN="$(openssl rand -hex 32)"

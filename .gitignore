@@ -2,3 +2,5 @@ node_modules/
 *.local.mjs
 .env*
 .DS_Store
+reference.generated.mjs
+.wrangler/
