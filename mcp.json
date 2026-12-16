@@ -3,14 +3,7 @@
   "mcpServers": {
     "evolvecut": {
       "type": "streamable-http",
-      "url": "https://mcp.evolvecut.app/mcp",
-      "extensions": {
-        "com.openai": {
-          "auth": {
-            "type": "none"
-          }
-        }
-      }
+      "url": "https://mcp.evolvecut.app/mcp"
     }
   }
 }

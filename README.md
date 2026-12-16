@@ -20,7 +20,7 @@ gemini extensions install https://github.com/EvolveCut/evolvecut-cli
 
 For clients supporting remote Streamable HTTP MCP, connect to `https://mcp.evolvecut.app/mcp` without authentication. Use a distinct name for any local server.
 
-For maintainers, run `node build-plugins.mjs --zip` to regenerate the manifests and portable Agent Plugins archive, or `node build-plugins.mjs --check` to verify the manifests. The Registry workflow is manually dispatched on main, independently of npm tags.
+For maintainers, run `node build-plugins.mjs --zip` to regenerate the manifests and OpenAI submission ZIP with its server auth metadata, or `node build-plugins.mjs --check` to verify the manifests. The Registry workflow is manually dispatched on main, independently of npm tags.
 
 ## Install and update
 
