@@ -4,3 +4,4 @@ node_modules/
 .DS_Store
 reference.generated.mjs
 .wrangler/
+evolvecut-plugin.zip

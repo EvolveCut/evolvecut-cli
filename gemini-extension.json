@@ -1,0 +1,10 @@
+{
+  "name": "evolvecut",
+  "version": "0.1.0",
+  "description": "Create Code2Film animation source, rotating 3D phone shots and GLB prop definitions.",
+  "mcpServers": {
+    "evolvecut": {
+      "httpUrl": "https://mcp.evolvecut.app/mcp"
+    }
+  }
+}

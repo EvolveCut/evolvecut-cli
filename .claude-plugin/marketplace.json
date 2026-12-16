@@ -1,0 +1,14 @@
+{
+  "name": "evolvecut-plugins",
+  "owner": {
+    "name": "EvolveCut"
+  },
+  "description": "Create Code2Film animation source, rotating 3D phone shots and GLB prop definitions.",
+  "plugins": [
+    {
+      "name": "evolvecut",
+      "source": "./",
+      "description": "Create Code2Film animation source, rotating 3D phone shots and GLB prop definitions."
+    }
+  ]
+}

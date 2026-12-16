@@ -2,6 +2,26 @@
 
 Use [Code2Film](https://github.com/EvolveCut/code2film) from the terminal or an MCP client. Node 22.18+ and npm are required. The pinned public Code2Film dependency works without EvolveCut. Tested on macOS.
 
+## EvolveCut plugin
+
+Generate Code2Film source with the hosted connector. Try “Create a four-second rotating phone shot titled First Light.” The connector has three tools (scene_guide, model_spec and orbit_scene). Rendering, editing and publishing require separate local setup. [Privacy](PRIVACY.md)
+
+Claude Code:
+
+```
+/plugin install evolvecut --marketplace EvolveCut/evolvecut-cli
+```
+
+Gemini CLI:
+
+```sh
+gemini extensions install https://github.com/EvolveCut/evolvecut-cli
+```
+
+For clients supporting remote Streamable HTTP MCP, connect to `https://mcp.evolvecut.app/mcp` without authentication. Use a distinct name for any local server.
+
+For maintainers, run `node build-plugins.mjs --zip` to regenerate the manifests and portable Agent Plugins archive, or `node build-plugins.mjs --check` to verify the manifests. The Registry workflow is manually dispatched on main, independently of npm tags.
+
 ## Install and update
 
 Install globally with `npm install -g @evolvecut/cli`. Run `evolvecut --help` or `evolvecut code2film model spec` from any directory. For MCP, create a workspace and run `evolvecut mcp /absolute/path/to/workspace`. Editor and social commands require the separate EvolveCut engine described below.
