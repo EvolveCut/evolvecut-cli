@@ -3,20 +3,24 @@
   "version": "0.1.0",
   "license": "Apache-2.0",
   "description": "Local video tools for MCP clients and the terminal",
-  "repository": "github:EvolveCut/evolvecut-cli",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/EvolveCut/evolvecut-cli.git"
+  },
   "type": "module",
   "bin": {
     "evolvecut": "cli.mjs"
   },
   "files": [
-    "*.mjs"
+    "cli.mjs",
+    "server.mjs"
   ],
   "engines": {
     "node": ">=22.18"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.25.0",
-    "code2film": "https://codeload.github.com/EvolveCut/code2film/tar.gz/8293f8c14f1e07e08e204cd55992ff5fc0f167a1",
+    "code2film": "0.1.0",
     "zod": "^3.25.76"
   }
 }

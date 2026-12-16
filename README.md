@@ -4,6 +4,10 @@ Use [Code2Film](https://github.com/EvolveCut/code2film) from the terminal or an 
 
 ## Install and update
 
+Install globally with `npm install -g @evolvecut/cli`. Run `evolvecut --help` or `evolvecut code2film model spec` from any directory. For MCP, create a workspace and run `evolvecut mcp /absolute/path/to/workspace`. Editor and social commands require the separate EvolveCut engine described below.
+
+For a source checkout:
+
 ```sh
 git clone https://github.com/EvolveCut/evolvecut-cli.git
 cd evolvecut-cli
@@ -16,7 +20,7 @@ node cli.mjs code2film render node_modules/code2film/examples/orbit/scene.html -
 
 Check/render require Chrome, Chromium or Edge. Rendering also needs ffmpeg. Update with
 `git pull --ff-only && npm ci --ignore-scripts` and restart the MCP client.
-The CLI pins Code2Film by Git commit and npm integrity hash.
+The CLI pins Code2Film by npm version and integrity hash.
 
 ## Local MCP
 

@@ -1,0 +1,24 @@
+name: Publish to npm
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          registry-url: https://registry.npmjs.org
+      - name: Check tag and package
+        run: |
+          node -e "const p=require('./package.json'); if ('v'+p.version!==process.env.GITHUB_REF_NAME || p.name!=='@evolvecut/cli') process.exit(1)"
+      - run: npm ci --ignore-scripts
+      - run: node cli.mjs code2film model spec
+      - run: npm publish --access public --provenance --ignore-scripts
